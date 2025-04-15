@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "368178851461",
+    "project_id": "conde23ex08",
+    "storage_bucket": "conde23ex08.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:368178851461:android:9738f3125d3b20331cc3ec",
+        "android_client_info": {
+          "package_name": "com.example.my_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyATDqVQ4mu3zKISbsAKl1ksD1dtBhYDjEg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,55 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:my_app/provider/provider_mood.dart';
-import 'package:my_app/screen/screen_MoodDetails.dart';
+import 'package:my_app/screen/screen_ExpensesDetails.dart';
 import 'package:provider/provider.dart';
-import 'package:intl/intl.dart';
 
-class MoodEntriesScreen extends StatelessWidget {
-  const MoodEntriesScreen({super.key});
+class ExpenseEntriesScreen extends StatelessWidget {
+  const ExpenseEntriesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final moodProvider = Provider.of<MoodProvider>(context);
-    final entries = moodProvider.moodEntries;
+    final expenseProvider = Provider.of<ExpenseProvider>(context);
+    final entries = expenseProvider.expenseEntries;  
 
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          "Mood Entries",
+          "Expense Entries",
           style: TextStyle(
               fontFamily: 'MyCustomFont2',
               fontSize: 30,
               fontWeight: FontWeight.bold,
               wordSpacing: 10,
               letterSpacing: 2,
-              color: const Color.fromARGB(255, 172, 122, 210)),
+              color: Color.fromARGB(255, 172, 122, 210)),
         ),
       ),
 
-      // drawer for the mood tracker and mood entries
+      
       drawer: Drawer(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
             const DrawerHeader(
               decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 172, 122, 210)),
+                  color: Color.fromARGB(255, 172, 122, 210)),
               child: Text(
-                'Mood Tracker',
+                'Expense Tracker',
                 style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
-
-            // container
+            
             ListTile(
-              title: const Text('Mood Entries'),
+              title: const Text('Expense Entries'),
               onTap: () {
                 Navigator.pushNamed(context, '/entries');
               },
             ),
-
             ListTile(
-              title: const Text('Mood Tracker'),
+              title: const Text('Add Expense'),
               onTap: () {
                 Navigator.pushNamed(context, '/tracker');
               },
@@ -58,8 +55,7 @@ class MoodEntriesScreen extends StatelessWidget {
         ),
       ),
 
-      body: entries.isEmpty // if empty pa
-          // yes
+      body: entries.isEmpty
           ? Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -70,7 +66,7 @@ class MoodEntriesScreen extends StatelessWidget {
                         fontSize: 15,
                         wordSpacing: 10,
                         letterSpacing: 2,
-                        color: const Color.fromARGB(255, 172, 122, 210)),
+                        color: Color.fromARGB(255, 172, 122, 210)),
                   ),
                   const SizedBox(height: 15),
                   ElevatedButton(
@@ -78,22 +74,18 @@ class MoodEntriesScreen extends StatelessWidget {
                       Navigator.pushNamed(context, '/tracker');
                     },
                     child: const Text(
-                      "Add Mood Entry",
+                      "Add Expense Entry",
                       style: TextStyle(
                           fontSize: 15,
                           wordSpacing: 10,
                           letterSpacing: 2,
-                          color: const Color.fromARGB(255, 172, 122, 210)),
+                          color: Color.fromARGB(255, 172, 122, 210)),
                     ),
                   ),
                 ],
               ),
             )
-
-            // no
-          : 
-          
-          Column(
+          : Column(
               children: [
                 Expanded(
                   child: ListView.builder(
@@ -107,7 +99,6 @@ class MoodEntriesScreen extends StatelessWidget {
                           side: BorderSide(
                               color: Color.fromARGB(255, 186, 130, 232)),
                         ),
-
                         child: Padding(
                           padding: const EdgeInsets.all(10.0),
                           child: Column(
@@ -120,39 +111,44 @@ class MoodEntriesScreen extends StatelessWidget {
                                     fontSize: 20,
                                     wordSpacing: 10,
                                     letterSpacing: 2,
-                                    color: const Color.fromARGB(
+                                    color: Color.fromARGB(
                                         255, 172, 122, 210)),
                               ),
-                              // input DATE AND TIME
+                             
                               const SizedBox(height: 10),
-                              Text('${entry.dateTime}', style: TextStyle(
-                                  fontSize: 12,
-                                  wordSpacing: 15,
-                                  letterSpacing: 2,
-                                  color: const Color.fromARGB(255, 172, 122, 210)
-                              ) ,),
-                                const SizedBox(height: 10),
-
-                              ElevatedButton(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) =>
-                                          MoodEntryDetailsScreen(entry: entry),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    ElevatedButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) =>
+                                                ExpenseEntryDetailsScreen(entry: entry),
+                                          ),
+                                        );
+                                      },
+                                      child: const Text(
+                                        "View Details",
+                                        style: TextStyle(
+                                            fontSize: 12,
+                                            wordSpacing: 5,
+                                            letterSpacing: 2,
+                                            color: Color.fromARGB(255, 172, 122, 210)),
+                                      ),
                                     ),
-                                  );
-                                },
-                                child: const Text(
-                                  "View Details",
-                                  style: TextStyle(
-                                      fontSize: 12,
-                                      wordSpacing: 5,
-                                      letterSpacing: 2,
-                                      color: const Color.fromARGB(
-                                          255, 172, 122, 210)),
+                                    IconButton(
+                                      icon: const Icon(Icons.delete),
+                                      color: Colors.redAccent,
+                                      onPressed: () {
+                                        expenseProvider.removeExpenseEntry(i);
+                                      },
+                                    ),
+                                  ],
                                 ),
-                              ),
+
+
                             ],
                           ),
                         ),
@@ -160,22 +156,18 @@ class MoodEntriesScreen extends StatelessWidget {
                     },
                   ),
                 ),
-
-                
                 const SizedBox(height: 10),
-                
                 ElevatedButton(
                   onPressed: () {
                     Navigator.pushNamed(context, '/tracker');
                   },
-
                   child: const Text(
                     "Add more entries",
                     style: TextStyle(
                         fontSize: 15,
                         wordSpacing: 5,
                         letterSpacing: 2,
-                        color: const Color.fromARGB(255, 172, 122, 210)),
+                        color: Color.fromARGB(255, 172, 122, 210)),
                   ),
                 ),
                 const SizedBox(height: 20),
