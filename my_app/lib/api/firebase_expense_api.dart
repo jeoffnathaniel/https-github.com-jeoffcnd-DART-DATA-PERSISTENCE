@@ -71,13 +71,6 @@ class FirebaseExpenseApi {
     }
   }
 
-  // Optional: Update an existing expense entry
-  Future<String> updateExpense(String? id, Map<String, dynamic> updatedExpense) async {
-    try {
-      await db.collection("expenses").doc(id).update(updatedExpense);
-      return "Successfully updated expense.";
-    } on FirebaseException catch (e) {
-      return "Failed with error '${e.code}': ${e.message}";
-    }
-  }
+  
+ 
 }
