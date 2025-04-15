@@ -1,36 +1,41 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:my_app/screen/expenses_page.dart';
+import 'package:my_app/screen/screen_ExpensesDetails.dart';
 import 'package:provider/provider.dart';
-import 'package:my_app/firebase_options.dart'; 
-import 'package:my_app/provider/provider_mood.dart';
-import 'package:my_app/screen/screen_ExpensesEntries.dart';
-import 'package:my_app/screen/screen_ExpensesTracker.dart';
 
-Future<void> main() async {
+import 'firebase_options.dart';
+import 'provider/provider_mood.dart';
+
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(
     MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => ExpenseProvider()),
       ],
-      child: ExpenseTrackerApp(),
+      child: const MyApp(),
     ),
   );
 }
 
-class ExpenseTrackerApp extends StatelessWidget {
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Expense Tracker',
       debugShowCheckedModeBanner: false,
-      initialRoute: '/entries',
+      theme: ThemeData(
+        primarySwatch: Colors.teal,
+      ),
+      initialRoute: '/',
       routes: {
-        '/entries': (context) => ExpenseEntriesScreen(),
-        '/tracker': (context) => ExpenseTrackerScreen(),
+        '/': (context) => const ManageExpensesPage(),          
+        '/view': (context) => const ViewExpensesPage(), 
       },
     );
   }

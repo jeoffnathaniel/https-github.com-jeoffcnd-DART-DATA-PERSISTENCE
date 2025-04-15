@@ -39,7 +39,7 @@
   
 // }
 
-
+// from handout
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -71,6 +71,16 @@ class FirebaseExpenseApi {
     }
   }
 
+
+  Future<String> updateExpense(String id, Map<String, dynamic> updatedExpense) async {
+    // get each id to update specific entry or expense
+    try {
+      await db.collection("expenses").doc(id).update(updatedExpense);
+      return "Successfully updated expense";
+    } catch (e) {
+      return "Failed to update expense: $e";
+    }
+  }
   
  
 }

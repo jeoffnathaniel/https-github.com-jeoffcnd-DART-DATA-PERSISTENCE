@@ -5,43 +5,35 @@ import 'package:my_app/model/model_expenseEntry.dart';
 
 class ExpenseProvider with ChangeNotifier {
 
-  late FirebaseExpenseApi firebaseService;
-  late Stream<QuerySnapshot> _expensesStream;
+    FirebaseExpenseApi firebaseService = FirebaseExpenseApi();
 
-  ExpenseProvider() {
-    firebaseService = FirebaseExpenseApi();
-    _expensesStream = firebaseService.getAllExpenses();
-    fetchExpenses();
-  }
+  // ✅ This is the only stream you need
+  Stream<QuerySnapshot> get expenses => firebaseService.getAllExpenses();
 
-  
-  Stream<QuerySnapshot> get expenseEntries => _expensesStream;
 
 
   void fetchExpenses() {
-    firebaseService = FirebaseExpenseApi(); // // hindi gawagwa na name ung firebase service, convention siya
+    firebaseService =
+        FirebaseExpenseApi(); // // hindi gawagwa na name ung firebase service, convention siya
     notifyListeners();
   }
 
-  
   void addExpenseEntry(Expense entry) {
     firebaseService.addExpense(entry.toJson());
     notifyListeners();
   }
 
-  
   void deleteExpenseEntry(String id) {
     firebaseService.deleteExpense(id);
     notifyListeners();
   }
 
-  
   void editExpenseEntry(String id, Expense updatedEntry) {
     firebaseService.updateExpense(id, updatedEntry.toJson());
     notifyListeners();
   }
 
-  void toggleStatus(Expense entry, bool status){
+  void toggleStatus(Expense entry, bool status) {
     notifyListeners();
   }
 }
