@@ -2,7 +2,7 @@
   import 'package:my_app/model/model_expenseEntry.dart';
   import 'package:my_app/provider/provider_mood.dart';
   import 'package:provider/provider.dart';
-  import 'package:intl/intl.dart';
+  
 
   void main() {
     runApp(ExpenseTrackerApp());
